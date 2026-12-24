@@ -1,0 +1,5 @@
+torch>=2.6,<3
+transformers==4.49.0
+datasets==3.6.0
+opacus==1.5.4
+PyYAML==6.0.2

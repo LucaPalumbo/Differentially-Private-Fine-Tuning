@@ -1,0 +1,12 @@
+groups:
+  pilot:
+    datasets: [sst2]
+    methods: [head_only, full, prefix_lora, ia3]
+    profiles: [non_private, dp_eps8]
+    seeds: [42]
+    overrides: {epochs: 1, train_limit: 1024, eval_limit: 256}
+  full_matrix:
+    datasets: [sst2, qnli, mnli, qqp]
+    methods: [head_only, full, soft_prompt, prefix, lora, soft_prompt_lora, prefix_lora, ia3]
+    profiles: [non_private, dp_eps8]
+    seeds: [42]

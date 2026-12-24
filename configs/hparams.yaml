@@ -1,0 +1,35 @@
+defaults:
+  model: prajjwal1/bert-tiny
+  model_revision: 6f75de8b60a9f8a2fdf7b69cbd86d9e64bcb3837
+  dataset_revision: bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c
+  max_input_length: 128
+  batch_size: 64
+  epochs: 3
+  weight_decay: 0.01
+
+components:
+  soft_prompt: {length: 10}
+  prefix: {length: 10}
+  lora: {rank: 4, alpha: 8}
+  ia3: {}
+
+methods:
+  head_only: {learning_rate: 0.001}
+  full: {learning_rate: 0.00005}
+  soft_prompt: {components: [soft_prompt], learning_rate: 0.001}
+  prefix: {components: [prefix], learning_rate: 0.001}
+  lora: {components: [lora], learning_rate: 0.0005}
+  soft_prompt_lora: {components: [soft_prompt, lora], learning_rate: 0.0005}
+  prefix_lora: {components: [prefix, lora], learning_rate: 0.0005}
+  ia3: {components: [ia3], learning_rate: 0.001}
+
+profiles:
+  non_private:
+    privacy: {enabled: false}
+  dp_eps8:
+    privacy:
+      enabled: true
+      epsilon: 8.0
+      delta: 0.000001
+      max_grad_norm: 1.0
+      max_physical_batch_size: 16
