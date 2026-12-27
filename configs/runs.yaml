@@ -9,4 +9,4 @@ groups:
     datasets: [sst2, qnli, mnli, qqp]
     methods: [head_only, full, soft_prompt, prefix, lora, soft_prompt_lora, prefix_lora, ia3]
     profiles: [non_private, dp_eps8]
-    seeds: [42]
+    seeds: [42, 404, 1337]

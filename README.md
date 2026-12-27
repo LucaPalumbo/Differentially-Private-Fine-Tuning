@@ -15,7 +15,7 @@ Models are trained on the official GLUE training splits and evaluated on the val
 
 ## Running the Grid on Google Colab
 
-The reported experiments ran on **Google Colab with a Tesla T4 GPU**. Enable a GPU runtime, mount Google Drive, and run from the repository root in Colab. To reproduce all **192 runs**, set `full_matrix.seeds` to `[42, 404, 1337]` in [configs/runs.yaml](configs/runs.yaml).
+The reported experiments ran on **Google Colab with a Tesla T4 GPU**. Enable a GPU runtime, mount Google Drive, and run from the repository root in Colab.
 
 ```python
 %pip install -r requirements.txt
