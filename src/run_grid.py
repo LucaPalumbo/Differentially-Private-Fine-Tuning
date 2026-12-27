@@ -7,6 +7,10 @@ from pathlib import Path
 import yaml
 
 
+SOURCE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SOURCE_DIR.parent
+
+
 def read_config(path):
     return yaml.safe_load(Path(path).read_text())
 
@@ -34,19 +38,24 @@ def expand(group, hparams):
 
 
 def run_directory(root, config):
-    sources = (Path(__file__).with_name(name).read_bytes() for name in (
-        "data.py", "modeling.py", "train.py", "requirements.txt"
-    ))
+    sources = (
+        SOURCE_DIR / "data.py",
+        SOURCE_DIR / "modeling.py",
+        SOURCE_DIR / "train.py",
+        PROJECT_ROOT / "requirements.txt",
+    )
     serialized = json.dumps(config, sort_keys=True).encode()
-    digest = hashlib.sha256(b"\0".join((serialized, *sources))).hexdigest()[:12]
+    digest = hashlib.sha256(
+        b"\0".join((serialized, *(path.read_bytes() for path in sources)))
+    ).hexdigest()[:12]
     name = "{dataset}-{method}-{profile}-s{seed}".format(**config)
     return Path(root) / f"{name}-{digest}"
 
 
 def main():
     parser = argparse.ArgumentParser(description="Run a group of configured GLUE experiments")
-    parser.add_argument("--plan", default="configs/runs.yaml")
-    parser.add_argument("--hparams", default="configs/hparams.yaml")
+    parser.add_argument("--plan", default=PROJECT_ROOT / "configs/runs.yaml")
+    parser.add_argument("--hparams", default=PROJECT_ROOT / "configs/hparams.yaml")
     parser.add_argument("--group", required=True)
     parser.add_argument("--output-root", default="runs")
     parser.add_argument("--device", default="auto")

@@ -2,7 +2,7 @@
 
 The full grid contains **192 runs**, with one row per combination of dataset, method, privacy regime, and seed. Accuracy and F1 are fractions in [0, 1]. Training times are in seconds. Values retain the precision of the original `metrics.json` files.
 
-The source archives are `output-20261227T160242Z-1-001.zip` and `output-20261227T160242Z-1-002.zip`. Each run ID matches the corresponding subdirectory in the archives and in `../output/`.
+The source archives are `output-20261227T160242Z-1-001.zip` and `output-20261227T160242Z-1-002.zip`. Each run ID matches the corresponding subdirectory in the archives and in the extracted `output/` directory.
 
 ## Shared Configuration and Environment
 

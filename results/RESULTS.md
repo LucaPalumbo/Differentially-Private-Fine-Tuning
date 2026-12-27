@@ -84,6 +84,6 @@ Across the 192 runs, total training time was **7.48 hours without DP** and **23.
 - **The drop in private full fine-tuning on SST-2 recurs across seeds.** Mean accuracy falls from 83.26% to 58.41%, a drop of 24.85 percentage points. Full fine-tuning ranks below the private head-only baseline at all three seeds. The replications show that the gap persists under the hyperparameters used here. Isolating the effects of learning rate, clipping, and noise would require a controlled comparison.
 - **On QQP with DP, the top method depends on the metric.** Soft prompt + LoRA has the highest mean accuracy (74.08%), while full fine-tuning has the highest mean positive-class F1 (69.53%). These means are based on three runs, so close rankings are descriptive.
 
-The absolute scores are lower than those in Table 1 of *Flocks of Stochastic Parrots*. The paper uses RoBERTa with different training and privacy settings, including larger batches. Both experiments show a larger drop under DP for full fine-tuning than for LoRA on SST-2. [Reference paper](../DifferentiallyPrivatePromptsForLLMs.pdf)
+The absolute scores are lower than those in Table 1 of *Flocks of Stochastic Parrots*. The paper uses RoBERTa with different training and privacy settings, including larger batches. Both experiments show a larger drop under DP for full fine-tuning than for LoRA on SST-2. [Reference paper](https://adam-dziedzic.com/static/assets/papers/DifferentiallyPrivatePromptsForLLMs.pdf)
 
-See the [run plan](configs/runs.yaml) and [hyperparameters](configs/hparams.yaml) for the experiment configuration.
+See the [run plan](../configs/runs.yaml) and [hyperparameters](../configs/hparams.yaml) for the experiment configuration.

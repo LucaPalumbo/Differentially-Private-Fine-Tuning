@@ -20,7 +20,7 @@ The reported experiments ran on **Google Colab with a Tesla T4 GPU**. Enable a G
 ```python
 %pip install -r requirements.txt
 
-!python run_grid.py --group full_matrix --device cuda \
+!python src/run_grid.py --group full_matrix --device cuda \
   --output-root "/content/drive/MyDrive/cispa_intern_assignment/output"
 ```
 
@@ -28,6 +28,6 @@ With the same configuration and output directory, rerunning the command skips co
 
 ## Results
 
-- [Aggregated results](RESULTS.md) — mean and sample standard deviation across three seeds.
-- [Results notebook](results.ipynb) — executed tables with accuracy, F1, privacy budgets, and training times.
-- [Per-run data](RAW_DATA.md) — metrics and settings for all 192 runs.
+- [Aggregated results](results/RESULTS.md) — mean and sample standard deviation across three seeds.
+- [Results notebook](results/results.ipynb) — executed tables with accuracy, F1, privacy budgets, and training times.
+- [Per-run data](results/RAW_DATA.md) — metrics and settings for all 192 runs.
