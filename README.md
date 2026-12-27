@@ -28,6 +28,6 @@ With the same configuration and output directory, rerunning the command skips co
 
 ## Results
 
-- [Aggregated results](results/RESULTS.md) — mean and sample standard deviation across three seeds.
+- [Aggregated results](results/README.md) — mean and sample standard deviation across three seeds.
 - [Results notebook](results/results.ipynb) — executed tables with accuracy, F1, privacy budgets, and training times.
 - [Per-run data](results/RAW_DATA.md) — metrics and settings for all 192 runs.
