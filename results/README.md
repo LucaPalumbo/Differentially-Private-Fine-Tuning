@@ -53,29 +53,14 @@ The RDP accountant reported an epsilon below 8 for all **96 private runs**, with
 | QQP | 363,846 | 40,430 | 7.999591 |
 | MNLI | 392,702 | 9,815 / 9,832 | 7.999887 |
 
-## Training Times
 
-Mean ± sample standard deviation in **seconds** for three epochs on an NVIDIA Tesla T4. The recorded times exclude tokenization, evaluation, checkpoint writes, and downtime between sessions.
+## Figures
 
-### ε = 8
+![Mean validation accuracy with and without DP, shown for eight adaptation methods on each dataset.](figures/accuracy_by_privacy.png)
 
-| Dataset | Soft prompt | Prefix | LoRA | Full FT | Head only | Soft prompt + LoRA | Prefix + LoRA | (IA)³ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SST-2 | 181.6 ± 3.7 | 208.4 ± 5.7 | 259.4 ± 3.1 | 417.0 ± 7.9 | 122.9 ± 2.8 | 281.9 ± 9.2 | 309.6 ± 8.4 | 231.5 ± 5.3 |
-| QNLI | 288.6 ± 8.2 | 323.1 ± 8.4 | 398.9 ± 7.6 | 654.4 ± 14.3 | 196.3 ± 6.7 | 429.7 ± 7.9 | 470.5 ± 18.9 | 354.7 ± 11.5 |
-| QQP | 1005.9 ± 9.6 | 1147.7 ± 19.0 | 1402.3 ± 15.8 | 2292.7 ± 3.6 | 720.0 ± 12.4 | 1510.0 ± 13.0 | 1640.2 ± 33.0 | 1239.2 ± 4.8 |
-| MNLI | 1094.6 ± 30.0 | 1268.9 ± 39.3 | 1563.4 ± 49.4 | 2466.2 ± 90.7 | 773.0 ± 17.2 | 1693.7 ± 33.3 | 1830.2 ± 16.7 | 1383.9 ± 10.1 |
+![Mean validation accuracy at epsilon 8 against trainable parameter counts on a logarithmic scale.](figures/private_accuracy_by_parameters.png)
 
-### ε = ∞
-
-| Dataset | Soft prompt | Prefix | LoRA | Full FT | Head only | Soft prompt + LoRA | Prefix + LoRA | (IA)³ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SST-2 | 82.0 ± 2.2 | 79.3 ± 2.7 | 81.9 ± 4.4 | 85.5 ± 0.8 | 76.7 ± 1.3 | 87.6 ± 2.8 | 85.1 ± 2.5 | 82.1 ± 3.5 |
-| QNLI | 125.1 ± 3.8 | 126.2 ± 6.6 | 127.4 ± 3.1 | 137.0 ± 3.2 | 120.9 ± 5.8 | 131.3 ± 1.4 | 131.7 ± 2.5 | 124.5 ± 3.5 |
-| QQP | 428.3 ± 10.0 | 420.8 ± 8.2 | 438.3 ± 5.2 | 461.9 ± 14.2 | 414.7 ± 4.5 | 449.7 ± 7.5 | 447.0 ± 12.1 | 421.4 ± 9.6 |
-| MNLI | 464.7 ± 9.7 | 458.4 ± 11.9 | 478.4 ± 15.7 | 498.1 ± 16.5 | 442.1 ± 5.6 | 503.2 ± 13.5 | 493.2 ± 7.8 | 470.7 ± 15.3 |
-
-Across the 192 runs, total training time was **7.48 hours without DP** and **23.47 hours with DP**.
+Points show the mean across three seeds and whiskers show one sample standard deviation in each direction. To regenerate the figures with Matplotlib installed, run `python results/plot_results.py` from the repository root.
 
 ## Interpretation
 
