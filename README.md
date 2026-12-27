@@ -1,63 +1,33 @@
-# BERT-tiny adaptation on GLUE
+# BERT-tiny Adaptation on GLUE
 
-The comparison uses SST-2, QNLI, MNLI and QQP. Each method uses a fresh
-linear classifier over the encoder's CLS representation. The backbone is
-frozen in the head-only and PEFT runs. Soft prompts add input embeddings.
-Prefixes add keys and values in each attention layer. LoRA adapts query
-and value projections. The hybrids reuse the same components. (IA)³ scales
-key and value outputs and the input to each feed-forward output projection
-using learned vectors initialized to ones.
+This project compares eight adaptation methods for `prajjwal1/bert-tiny` under two training regimes. The non-private runs use AdamW. The private runs use AdamW with Opacus, targeting ε = 8 at δ = 10⁻⁶.
 
-## Run experiments
+## Datasets
 
-On Colab or Kaggle enable a GPU runtime, place the repository in the runtime,
-and run these commands from its root. In a notebook cell, prefix shell
-commands with `!` and use the runtime's Python environment. Set the output
-root to persistent storage if you want to resume across sessions.
+| Dataset | Input | Prediction |
+| --- | --- | --- |
+| SST-2 | A sentence from a movie review | Positive or negative sentiment |
+| QNLI | A question and a candidate sentence | Whether the sentence contains the answer to the question |
+| MNLI | A premise and a hypothesis | Entailment, contradiction, or neutral |
+| QQP | Two Quora questions | Whether the questions ask the same thing |
 
-```bash
-python -m pip install -r requirements.txt
-python run_grid.py --group pilot --dry-run
-python run_grid.py --group pilot --output-root runs
-python run_grid.py --group full_matrix --dry-run
+Models are trained on the official GLUE training splits and evaluated on the validation splits. The main table uses MNLI matched accuracy. The report also includes MNLI mismatched accuracy and QQP positive-class F1.
+
+## Running the Grid on Google Colab
+
+The reported experiments ran on **Google Colab with a Tesla T4 GPU**. Enable a GPU runtime, mount Google Drive, and run from the repository root in Colab. To reproduce all **192 runs**, set `full_matrix.seeds` to `[42, 404, 1337]` in [configs/runs.yaml](configs/runs.yaml).
+
+```python
+%pip install -r requirements.txt
+
+!python run_grid.py --group full_matrix --device cuda \
+  --output-root "/content/drive/MyDrive/cispa_intern_assignment/output"
 ```
 
-The pilot uses small data subsets and one epoch. The full matrix contains
-the eight methods from the results sheet in both privacy regimes. In
-`configs/runs.yaml`, edit the datasets, methods, profiles and seed list to
-launch a subset or add replicates. In `configs/hparams.yaml`, edit the
-starting hyperparameters or the shared components.
+With the same configuration and output directory, rerunning the command skips completed runs and resumes interrupted runs from their last saved epoch.
 
-Every run saves its resolved YAML, epoch checkpoint and final metrics in a
-directory identified by its configuration and training code. The runner
-skips completed runs and resumes incomplete runs from their last saved epoch.
-Use the same code and device type to resume. Keep a single active writer per
-run directory. To reproduce a configuration in a fresh directory, use:
+## Results
 
-```bash
-python train.py --config path/to/resolved.yaml --output-root reproduced
-```
-
-Model initialization uses the configured seed. Private sampling and noise
-use fresh randomness per run, so a fresh DP run with the same configuration
-does not reproduce its exact weights. Checkpoints include the random state.
-Keep those checkpoints local to the experiment storage.
-
-## Evaluation and privacy
-
-Evaluation uses the official validation splits and the final scheduled epoch.
-We report accuracy, QQP positive-class F1 and both MNLI validation splits.
-`RESULTS.md` summarizes the three-seed experiment, and `RAW_DATA.md`
-contains the metrics for each run. See [aggregated results](RESULTS.md)
-and [per-run data](RAW_DATA.md).
-`results.ipynb` reads completed runs, excludes pilots and summarizes scores
-across seeds. Training code lives in Python modules.
-
-The private profile uses Opacus with per-example clipping, Poisson sampling
-and RDP accounting. It targets epsilon 8 at delta 1e-6 and records the
-realized budget per run. It is an experiment on public GLUE data with
-Opacus's standard pseudorandom mode. The reported budget applies to one
-training run. A joint release of runs trained on the same private records
-requires composition. Hyperparameters for a formal private release must
-be fixed independently of the protected data or selected with privacy
-accounting.
+- [Aggregated results](RESULTS.md) — mean and sample standard deviation across three seeds.
+- [Results notebook](results.ipynb) — executed tables with accuracy, F1, privacy budgets, and training times.
+- [Per-run data](RAW_DATA.md) — metrics and settings for all 192 runs.
