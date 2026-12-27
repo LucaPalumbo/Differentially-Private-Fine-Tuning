@@ -47,6 +47,9 @@ Keep those checkpoints local to the experiment storage.
 
 Evaluation uses the official validation splits and the final scheduled epoch.
 We report accuracy, QQP positive-class F1 and both MNLI validation splits.
+`RESULTS.md` summarizes the three-seed experiment, and `RAW_DATA.md`
+contains the metrics for each run. See [aggregated results](RESULTS.md)
+and [per-run data](RAW_DATA.md).
 `results.ipynb` reads completed runs, excludes pilots and summarizes scores
 across seeds. Training code lives in Python modules.
 
